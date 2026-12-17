@@ -6,4 +6,6 @@ The site is a dated, read-only snapshot. The header gives the satellite cutoff; 
 
 Select a district or publication week to compare it with the satellite record. Click a measured cell for its dates, units and processing stream. Blank cells have no valid measurement in the chosen window. Satellite columns do not measure ground-level exposure or establish the cause of an emission.
 
+Methane covers every day from 2022. Clouds and bright winter surfaces often fail its quality screening, so many days, especially in winter, stay blank instead of being estimated.
+
 Data attribution and method notes are in **Sources & interpretation**. This prototype is not field-validated.
