@@ -1,0 +1,1 @@
+const i={brand:"lightbulb"},c={danger:"exclamationMarkTriangleF",info:"informationF",success:"checkCircleF",warning:"exclamationMarkTriangleF"};function e(n){return a=>a?.localName===n}export{i as K,c as a,e as i};

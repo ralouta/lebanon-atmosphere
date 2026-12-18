@@ -5,15 +5,17 @@
   <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark">
   <title>Lebanon atmosphere &amp; events</title>
   <link rel="icon" href="data:,">
-  <script type="module" src="https://js.arcgis.com/5.0/"></script>
-  <script type="module" crossorigin src="./assets/index-CBrYWiI_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DV9FocNN.css">
+  <script type="module" crossorigin src="./app/index-BUnf2Zur.js"></script>
+  <link rel="stylesheet" crossorigin href="./app/index-CiWN3Z6-.css">
 </head>
 <body>
   <a class="skip-link" href="#filters">Skip to filters</a>
   <header class="mast">
     <div><h1>Lebanon atmosphere &amp; events</h1><p id="edition" class="sub">Public snapshot</p></div>
-    <span class="sub">Prototype · not field-validated</span>
+    <div class="mast-actions">
+      <span class="sub">Prototype · not field-validated</span>
+      <calcite-button id="assistant-toggle" type="button" kind="brand" scale="s" icon-start="speech-bubble" aria-expanded="false" aria-controls="assistant-dock" title="Ask questions about the data on screen" hidden>Ask the atlas</calcite-button>
+    </div>
   </header>
   <main class="atlas">
     <section class="canvas" aria-label="Lebanon map">
@@ -29,6 +31,27 @@
           <arcgis-expand slot="top-right" expand-icon="legend" expand-tooltip="Map legend"><arcgis-legend></arcgis-legend></arcgis-expand>
           <arcgis-popup slot="popup"></arcgis-popup>
         </arcgis-map>
+        <!-- Outside <arcgis-map> on purpose: inside it the assistant would adopt the map's view and require a portal WebMap. -->
+        <div id="assistant-dock" class="assistant-dock" hidden>
+          <form id="assistant-signin" class="assistant-card assistant-signin" aria-labelledby="assistant-signin-title" novalidate>
+            <h2 id="assistant-signin-title">Sign in to ArcGIS Online</h2>
+            <p class="hint">The assistant answers with your own ArcGIS Online account, which needs AI assistants enabled by its organisation. Your password goes once to arcgis.com and is not stored. Reloading the page or signing out ends the session.</p>
+            <calcite-label>Username
+              <calcite-input id="assistant-username" name="username" autocomplete="username" required></calcite-input>
+            </calcite-label>
+            <calcite-label>Password
+              <calcite-input id="assistant-password" name="password" type="password" autocomplete="current-password" required></calcite-input>
+            </calcite-label>
+            <calcite-button id="assistant-signin-submit" type="submit" width="full">Sign in</calcite-button>
+            <p id="assistant-signin-status" class="hint" role="status"></p>
+            <p class="micro">Organisation (SSO) and social logins have no ArcGIS password and cannot sign in here.</p>
+          </form>
+          <div id="assistant-session" class="assistant-card assistant-session" hidden>
+            <span id="assistant-session-user"></span>
+            <calcite-button id="assistant-sign-out" type="button" appearance="transparent" kind="neutral" scale="s">Sign out</calcite-button>
+          </div>
+          <div id="assistant-host" class="assistant-card assistant-host" role="region" aria-label="Atlas assistant" hidden></div>
+        </div>
       </div>
       <p class="sub" id="map-note" role="status">Loading map…</p>
     </section>
@@ -59,7 +82,7 @@
       <section class="block" id="district-series"><h3>Satellite trends by district</h3><div id="history"></div></section>
       <details class="block"><summary>Sources &amp; interpretation</summary>
         <p>Contains modified Copernicus Sentinel data. <a href="https://geoservice.dlr.de/eoc/ogc/stac/v1/collections/S5P_TROPOMI_L3_P1D_SO2_v2">DLR SO₂ v2</a> (CC BY 4.0); CO, NO₂ and CH₄ use quality-screened <a href="https://registry.opendata.aws/sentinel5p/">Sentinel-5P Level 2</a> observations on a 0.1° grid. Methane often fails quality screening under cloud and on winter surfaces. A blank cell is not zero. Column amounts are not surface exposure and do not establish an event caused an emission.</p>
-        <p>Weekly counts are distinct mapped publications in the archived report feed, not verified incidents or crowd size. Markers represent districts, not gathering locations. The public edition does not include the current week, individual reports or an hourly feed.</p>
+        <p>Weekly counts are distinct mapped publications in the archived report feed, not verified incidents or crowd size. Zoomed out, markers summarise districts; zoom in to see report sites, with positions rounded to about 100 m and markers sized by publication count. The public edition does not include place names, headlines, the current week, individual reports or an hourly feed.</p>
         <p>Districts and cadastres: CDR/OCHA via <a href="https://data.humdata.org/dataset/cod-ab-lbn">HDX</a> (<a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>). Wind: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Map tiles carry their own attribution.</p>
       </details>
     </aside>

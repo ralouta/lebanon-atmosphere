@@ -1,0 +1,1 @@
+import{q as a}from"./layerUtils-WBzsIKhz.js";function s(r,t,n=a){return t||(t=new n),t===r||t.destroyed||(t.removeAll(),i(r)?t.addMany(r):r&&t.add(r)),t}function d(r){return r}function i(r){return r&&(Array.isArray(r)||"items"in r&&Array.isArray(r.items))}export{d as e,s as n};
