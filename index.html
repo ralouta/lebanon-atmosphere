@@ -5,17 +5,14 @@
   <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark">
   <title>Lebanon atmosphere &amp; events</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./app/index-BUnf2Zur.js"></script>
-  <link rel="stylesheet" crossorigin href="./app/index-CiWN3Z6-.css">
+  <script type="module" crossorigin src="./app/index-DST-Ws9p.js"></script>
+  <link rel="stylesheet" crossorigin href="./app/index-Dx5iQvnD.css">
 </head>
 <body>
   <a class="skip-link" href="#filters">Skip to filters</a>
   <header class="mast">
     <div><h1>Lebanon atmosphere &amp; events</h1><p id="edition" class="sub">Public snapshot</p></div>
-    <div class="mast-actions">
-      <span class="sub">Prototype · not field-validated</span>
-      <calcite-button id="assistant-toggle" type="button" kind="brand" scale="s" icon-start="speech-bubble" aria-expanded="false" aria-controls="assistant-dock" title="Ask questions about the data on screen" hidden>Ask the atlas</calcite-button>
-    </div>
+    <span class="sub">Prototype · not field-validated</span>
   </header>
   <main class="atlas">
     <section class="canvas" aria-label="Lebanon map">
@@ -28,7 +25,9 @@
         <arcgis-map id="map" center="35.85,33.9" zoom="8" time-zone="Etc/UTC" popup-disabled aria-label="Atmospheric measurements and archived district report totals">
           <arcgis-zoom slot="top-left"></arcgis-zoom><arcgis-home slot="top-left" label="Return to Lebanon"></arcgis-home>
           <arcgis-compass slot="top-left" label="Reset north"></arcgis-compass><arcgis-scale-bar slot="bottom-left" unit="metric"></arcgis-scale-bar>
-          <arcgis-expand slot="top-right" expand-icon="legend" expand-tooltip="Map legend"><arcgis-legend></arcgis-legend></arcgis-expand>
+          <calcite-action id="assistant-toggle" slot="top-right" class="map-launcher" icon="speech-bubbles" text="Ask the atlas" label="Ask the atlas" title="Ask the atlas about the data on screen" scale="m" hidden></calcite-action>
+          <arcgis-expand slot="top-right" group="map-tools" expand-icon="legend" expand-tooltip="Legend"><arcgis-legend></arcgis-legend></arcgis-expand>
+          <arcgis-expand slot="top-right" group="map-tools" expand-icon="layers" expand-tooltip="Layers"><arcgis-layer-list visibility-appearance="checkbox" show-errors></arcgis-layer-list></arcgis-expand>
           <arcgis-popup slot="popup"></arcgis-popup>
         </arcgis-map>
         <!-- Outside <arcgis-map> on purpose: inside it the assistant would adopt the map's view and require a portal WebMap. -->
@@ -57,33 +56,48 @@
     </section>
     <aside id="analysis" aria-label="Linked reports and satellite observations">
       <header class="context"><h2 id="scope">All Lebanon</h2><p class="sub" id="dates"></p></header>
-      <label>Time span<select id="span"><option value="month">Month to date</option><option value="year">Year to date</option><option value="7">Previous 7 days</option><option value="30">Previous 30 days</option><option value="week">Publication week</option></select></label>
-      <section class="block activity">
-        <h3>Report activity</h3>
-        <p class="figure"><strong id="report-value">—</strong> <span>mapped publications</span></p>
-        <div id="weekly" aria-label="Choose a publication week"></div><p class="sub" id="report-note"></p>
-      </section>
-      <section class="block">
-        <h3>Satellite observations</h3>
-        <fieldset id="gases"><legend class="sr-only">Gas</legend>
-          <label><input type="radio" name="gas" value="SO2" checked><span>SO₂</span></label>
-          <label><input type="radio" name="gas" value="CO"><span>CO</span></label>
-          <label><input type="radio" name="gas" value="NO2"><span>NO₂</span></label>
-          <label><input type="radio" name="gas" value="CH4"><span>CH₄</span></label>
-        </fieldset>
-        <p class="figure"><strong id="gas-value">—</strong> <span id="unit"></span></p>
-        <p class="sub" id="gas-note" role="status">Loading observations…</p>
-        <div id="trend"></div>
-        <label class="inline"><input type="checkbox" id="past" checked> Compare past years</label>
-        <label id="map-mode">Satellite map<select id="mode"><option value="latest">Latest measurement per cell</option><option value="mean">Mean of measured days in span</option><option value="day">Selected day only</option></select></label>
-        <p id="scale" class="sub"></p>
-        <label class="inline"><input type="checkbox" id="wind" checked> Wind at 10 m <span id="wind-note"></span></label>
-      </section>
-      <section class="block" id="district-series"><h3>Satellite trends by district</h3><div id="history"></div></section>
+      <div class="aside-controls">
+        <label>Time span<select id="span"><option value="month">Month to date</option><option value="year">Year to date</option><option value="7">Previous 7 days</option><option value="30">Previous 30 days</option><option value="week">Publication week</option></select></label>
+        <label id="map-mode">Satellite map<select id="mode"><option value="latest">Latest per cell</option><option value="mean">Mean over span</option><option value="day">Selected day only</option></select></label>
+      </div>
+      <fieldset id="gases"><legend class="sr-only">Gas</legend>
+        <label><input type="radio" name="gas" value="CO" checked><span>CO</span></label>
+        <label><input type="radio" name="gas" value="SO2"><span>SO₂</span></label>
+        <label><input type="radio" name="gas" value="NO2"><span>NO₂</span></label>
+        <label><input type="radio" name="gas" value="CH4"><span>CH₄</span></label>
+      </fieldset>
+      <calcite-tabs id="views" scale="m">
+        <calcite-tab-nav slot="title-group" aria-label="Atlas views">
+          <calcite-tab-title selected>Trend</calcite-tab-title>
+          <calcite-tab-title>Reports</calcite-tab-title>
+          <calcite-tab-title>Generators</calcite-tab-title>
+          <calcite-tab-title>Districts</calcite-tab-title>
+        </calcite-tab-nav>
+        <calcite-tab selected>
+          <p class="figure"><strong id="gas-value">—</strong> <span id="unit"></span></p>
+          <p class="sub" id="gas-note" role="status">Loading observations…</p>
+          <div id="trend"></div>
+          <label class="inline"><input type="checkbox" id="past" checked> Compare past years</label>
+          <p id="scale" class="sub"></p>
+        </calcite-tab>
+        <calcite-tab class="activity">
+          <p class="figure"><strong id="report-value">—</strong> <span>mapped publications</span></p>
+          <div id="weekly" aria-label="Choose a publication week"></div><p class="sub" id="report-note"></p>
+          <h3 class="tab-heading">By type</h3>
+          <div id="report-types"></div>
+          <h3 class="tab-heading">Districts with the most publications</h3>
+          <div id="report-districts"></div>
+        </calcite-tab>
+        <calcite-tab id="generators-tab">
+          <p class="sub">The map moves to municipal Beirut and switches to NO₂, the satellite gas most tied to diesel combustion. Generator locations and service territories load live from the <a href="https://storymaps.arcgis.com/stories/98ae93edc7f44921a6e91fc3a1dc8df1">Beirut Urban Lab survey</a>; provider names and phone numbers are never requested.</p>
+          <div id="generators" class="evidence" aria-live="polite"></div>
+        </calcite-tab>
+        <calcite-tab><div id="history"></div></calcite-tab>
+      </calcite-tabs>
       <details class="block"><summary>Sources &amp; interpretation</summary>
         <p>Contains modified Copernicus Sentinel data. <a href="https://geoservice.dlr.de/eoc/ogc/stac/v1/collections/S5P_TROPOMI_L3_P1D_SO2_v2">DLR SO₂ v2</a> (CC BY 4.0); CO, NO₂ and CH₄ use quality-screened <a href="https://registry.opendata.aws/sentinel5p/">Sentinel-5P Level 2</a> observations on a 0.1° grid. Methane often fails quality screening under cloud and on winter surfaces. A blank cell is not zero. Column amounts are not surface exposure and do not establish an event caused an emission.</p>
         <p>Weekly counts are distinct mapped publications in the archived report feed, not verified incidents or crowd size. Zoomed out, markers summarise districts; zoom in to see report sites, with positions rounded to about 100 m and markers sized by publication count. The public edition does not include place names, headlines, the current week, individual reports or an hourly feed.</p>
-        <p>Districts and cadastres: CDR/OCHA via <a href="https://data.humdata.org/dataset/cod-ab-lbn">HDX</a> (<a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>). Wind: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Map tiles carry their own attribution.</p>
+        <p>Districts and cadastres: CDR/OCHA via <a href="https://data.humdata.org/dataset/cod-ab-lbn">HDX</a> (<a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>). Wind: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), the 10 m field at the hour named in the Layers list. Generators: Beirut Urban Lab, American University of Beirut, municipal Beirut only. Map tiles carry their own attribution.</p>
       </details>
     </aside>
   </main>

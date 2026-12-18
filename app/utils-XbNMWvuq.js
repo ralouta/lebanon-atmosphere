@@ -1,1 +1,0 @@
-import{u as p}from"./Polyline-C5-pI1Lu.js";import{G as f}from"./jsonUtils-DFZjxpU8.js";function c(r){return{geometryType:p(r[0]),geometries:r.map(e=>e.toJSON())}}function a(r,e,t){const n=f(e);return r.map(m=>{const o=n.fromJSON(m);return o.spatialReference=t,o})}export{c as o,a as r};

@@ -1,1 +1,0 @@
-import"./config-Qc1d-TO6.js";import{a as t,s as o,f as i}from"./SimpleTrackingTarget-CBsMigx7.js";import{s}from"./SimpleObservable-Cu4N5e3G.js";function e(){return new s}function m(n){return new o(n)}function p(n){t(n)}function c(n,r){return i(n,r)}export{p as a,m as i,c as p,e as s};

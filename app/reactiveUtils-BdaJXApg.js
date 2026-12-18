@@ -1,0 +1,1 @@
+import"./config-BOEYkDl4.js";import{a as t,s as o,f as i}from"./SimpleTrackingTarget-CW3tgYnI.js";import{s}from"./SimpleObservable-C8NZ72Tq.js";function e(){return new s}function m(n){return new o(n)}function p(n){t(n)}function c(n,r){return i(n,r)}export{p as a,m as i,c as p,e as s};
