@@ -12,6 +12,8 @@ The sparkles button in the map's lower-right corner, **Ask about the data**, ans
 
 Select a district or publication week to compare it with the satellite record. Click a measured cell for its dates, units and processing stream. Blank cells have no valid measurement in the chosen window. Satellite columns do not measure ground-level exposure or establish the cause of an emission.
 
+The **Evidence** tab compares the selected gas, district and dates with earlier years in the published snapshot. It notes provisional observations and insufficient data; district screening accounts for testing multiple districts. This is exploratory, not a causal or live analysis.
+
 Methane covers every day from 2022. Clouds and bright winter surfaces often fail its quality screening, so many days, especially in winter, stay blank instead of being estimated.
 
 Data attribution and method notes are in **Sources & interpretation**. This prototype is not field-validated.

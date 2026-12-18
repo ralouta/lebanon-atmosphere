@@ -5,7 +5,7 @@
   <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark">
   <title>Lebanon atmosphere &amp; events</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./app/index-SMKF6OT_.js"></script>
+  <script type="module" crossorigin src="./app/index-ntl8zo5M.js"></script>
   <link rel="stylesheet" crossorigin href="./app/index-sMdgEtvJ.css">
 </head>
 <body>
@@ -69,6 +69,7 @@
       <calcite-tabs id="views" scale="m">
         <calcite-tab-nav slot="title-group" aria-label="Data views">
           <calcite-tab-title selected>Trend</calcite-tab-title>
+          <calcite-tab-title>Evidence</calcite-tab-title>
           <calcite-tab-title>Reports</calcite-tab-title>
           <calcite-tab-title>Generators</calcite-tab-title>
           <calcite-tab-title>Districts</calcite-tab-title>
@@ -79,6 +80,12 @@
           <div id="trend"></div>
           <label class="inline"><input type="checkbox" id="past" checked> Compare past years</label>
           <p id="scale" class="sub"></p>
+        </calcite-tab>
+        <calcite-tab id="evidence-tab">
+          <h3 class="tab-heading">Compared with earlier years</h3>
+          <p class="sub">Based on the published satellite snapshot, not a live analysis or proof of a cause.</p>
+          <p class="sub" id="evidence-context"></p>
+          <div id="evidence" class="evidence" aria-live="polite"></div>
         </calcite-tab>
         <calcite-tab class="activity">
           <p class="figure"><strong id="report-value">—</strong> <span>mapped publications</span></p>

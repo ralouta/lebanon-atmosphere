@@ -1,0 +1,1 @@
+import{r as a}from"./aaBoundingRect-CB3FgmnS.js";import{e as l}from"./map-DlPo9QR8.js";import{x as c,p as f}from"./Widget-Mbs0_IeF.js";function p({level:r,class:n,...i},o){const e=t(r);return c(`h${e}`,{...i,"aria-level":String(e),class:f(l.heading,n),role:"heading"},o)}function t(r){return a(Math.ceil(r),1,6)}function h(r,n=1){return t(r+n)}export{p as i,h as l};
