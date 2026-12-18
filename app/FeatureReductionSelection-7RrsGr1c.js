@@ -1,1 +1,0 @@
-import{b as r,c as o,g as n,n as a}from"./Promise-BcwrBkcu.js";var t;let e=t=class extends a{constructor(s){super(s),this.type="selection"}clone(){return new t}};r([o({type:["selection"],readOnly:!0,json:{write:!0}})],e.prototype,"type",void 0),e=t=r([n("esri.layers.support.FeatureReductionSelection")],e);export{e as p};

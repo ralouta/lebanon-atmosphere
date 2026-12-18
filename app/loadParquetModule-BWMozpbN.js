@@ -1,1 +1,0 @@
-import{_ as a}from"./index-D-YIaPVg.js";import{ax as n}from"./Promise-BcwrBkcu.js";let t=null;async function u(){return t||(t=o()),t}async function o(){const r=await a(()=>import("./bundle-Ddgqihk6.js"),[],import.meta.url);return await r.default({module_or_path:n("esri/libs/parquet/pkg/bundle_bg.wasm")}),r}export{u as s};

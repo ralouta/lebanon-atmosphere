@@ -5,7 +5,7 @@
   <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark">
   <title>Lebanon atmosphere &amp; events</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./app/index-D-YIaPVg.js"></script>
+  <script type="module" crossorigin src="./app/index-SMKF6OT_.js"></script>
   <link rel="stylesheet" crossorigin href="./app/index-sMdgEtvJ.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
         <arcgis-map id="map" center="35.85,33.9" zoom="8" time-zone="Etc/UTC" popup-disabled aria-label="Atmospheric measurements and archived district report totals">
           <arcgis-zoom slot="top-left"></arcgis-zoom><arcgis-home slot="top-left" label="Return to Lebanon"></arcgis-home>
           <arcgis-compass slot="top-left" label="Reset north"></arcgis-compass><arcgis-scale-bar slot="bottom-left" unit="metric"></arcgis-scale-bar>
-          <calcite-action id="assistant-toggle" slot="bottom-right" class="map-launcher" icon="effects" text="Ask the atlas" label="Ask the atlas" title="Ask the atlas about the data on screen" scale="m" hidden></calcite-action>
+          <calcite-action id="assistant-toggle" slot="bottom-right" class="map-launcher" icon="effects" text="Ask about the data" label="Ask about the data" title="Ask about the data on screen" scale="m" hidden></calcite-action>
           <arcgis-expand slot="top-right" group="map-tools" expand-icon="legend" expand-tooltip="Legend"><arcgis-legend></arcgis-legend></arcgis-expand>
           <arcgis-expand slot="top-right" group="map-tools" expand-icon="layers" expand-tooltip="Layers"><arcgis-layer-list visibility-appearance="checkbox" show-errors></arcgis-layer-list></arcgis-expand>
           <arcgis-popup slot="popup"></arcgis-popup>
@@ -49,7 +49,7 @@
             <span id="assistant-session-user"></span>
             <calcite-button id="assistant-sign-out" type="button" appearance="transparent" kind="neutral" scale="s">Sign out</calcite-button>
           </div>
-          <div id="assistant-host" class="assistant-card assistant-host" role="region" aria-label="Atlas assistant" hidden></div>
+          <div id="assistant-host" class="assistant-card assistant-host" role="region" aria-label="Data assistant" hidden></div>
         </div>
       </div>
       <p class="sub" id="map-note" role="status">Loading map…</p>
@@ -67,7 +67,7 @@
         <label><input type="radio" name="gas" value="CH4"><span>CH₄</span></label>
       </fieldset>
       <calcite-tabs id="views" scale="m">
-        <calcite-tab-nav slot="title-group" aria-label="Atlas views">
+        <calcite-tab-nav slot="title-group" aria-label="Data views">
           <calcite-tab-title selected>Trend</calcite-tab-title>
           <calcite-tab-title>Reports</calcite-tab-title>
           <calcite-tab-title>Generators</calcite-tab-title>
@@ -101,7 +101,7 @@
       </details>
     </aside>
   </main>
-  <noscript>This interactive atlas requires JavaScript.</noscript>
+  <noscript>This interactive app requires JavaScript.</noscript>
   <p id="problem" role="alert" hidden></p>
 </body>
 </html>
