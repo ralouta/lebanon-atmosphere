@@ -1,0 +1,1 @@
+import{b as o,l as c}from"./Promise-BcwrBkcu.js";let i=0;const a=t=>{const r=t;let e=class extends r{constructor(...s){super(...s),Object.defineProperty(this,"uid",{writable:!1,configurable:!1,value:i++})}};return e=o([c("esri.core.NumericIdentifiable")],e),e};export{a as s};

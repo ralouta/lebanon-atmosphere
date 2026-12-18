@@ -6,7 +6,7 @@ The site is a dated, read-only snapshot. The header gives the satellite cutoff; 
 
 The map's **Layers** list switches the 10 m wind (titled with its speed and hour) and the Beirut generator survey on and off. The **Generators** tab zooms to the Beirut Urban Lab survey of generator locations and service territories over the NO₂ cells; it is read live from the Urban Lab's public layers and shows no provider names or contacts. A survey point is not a measured emission, and the survey is about one satellite pixel across.
 
-The speech-bubble button in the map's top-right corner, **Ask the atlas**, answers questions about the snapshot as the controls show it. It needs an ArcGIS Online organization account with AI assistants enabled; sign in inside its panel. Your token stays in this browser tab for up to two hours and is never stored.
+The sparkles button in the map's lower-right corner, **Ask the atlas**, answers questions about the snapshot as the controls show it. It needs an ArcGIS Online organization account with AI assistants enabled; sign in inside its panel. Your token stays in this browser tab for up to two hours and is never stored.
 
 Select a district or publication week to compare it with the satellite record. Click a measured cell for its dates, units and processing stream. Blank cells have no valid measurement in the chosen window. Satellite columns do not measure ground-level exposure or establish the cause of an emission.
 
